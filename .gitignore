@@ -1,0 +1,18 @@
+# Only the interactive page (HLM 互動內容) and the scripts that generate its data are published.
+# Everything else in this folder (lecture site, slides, readings, notes, build outputs) stays local.
+/*
+!/.gitignore
+!/README.md
+!/publish.sh
+!/docs/
+!/lab/
+!/R/
+/R/*
+!/R/00_common.R
+!/R/10_hsb_models.R
+!/R/20_model_builder.R
+!/tests/
+/tests/*
+!/tests/check_lab.py
+.DS_Store
+__pycache__/

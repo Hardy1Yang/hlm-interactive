@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HLM 互動內容</title>
+<link rel="stylesheet" href="cards.css">
+<link rel="stylesheet" href="lab.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']],
+    macros: { cB: ['{\\color[RGB]{0,113,227}{#1}}', 1], cO: ['{\\color[RGB]{198,87,49}{#1}}', 1],
+              cG: ['{\\color[RGB]{36,138,61}{#1}}', 1], cP: ['{\\color[RGB]{137,68,171}{#1}}', 1] } },
+  chtml: { scale: 1.0, matchFontHeight: false }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"></script>
+</head>
+<body>
+<nav class="lab-nav">
+  <span class="lab-brand">HLM 互動內容</span>
+  <div class="lab-links">
+    <a href="#ex1">例一 早餐與 GPA</a><a href="#ex2">例二 整班分派</a><a href="#ex3">例三 160 所學校</a><a href="#ex4">例四 受試者 × 題目</a>
+  </div>
+</nav>
+<header class="lab-hero">
+  <h1>HLM 互動內容</h1>
+  <p>用四個例子操作 hierarchical linear models：每一張卡片都可以直接調整，模擬在瀏覽器裡即時計算。例三使用 High School and Beyond（HS&amp;B，1982 年美國高中生調查）160 所學校、7,185 位學生的資料，估計值取自 R 套件 lme4。</p>
+</header>
+<main>
+  <section id="ex1"><h2>例一　分析單位選錯，斜率的方向會反過來</h2>
+    <p>同一份資料，三種分析得到三個斜率。按「播放」看 disaggregation、aggregation 與班內關係依序出現。</p>
+    <div class="hlm-card" data-card="breakfast"></div></section>
+  <section id="ex2"><h2>例二　學生之間不獨立，顯著性會被高估</h2>
+    <p>處理以班級為單位分派、但沒有任何效果。調整 ICC、每班人數與班級數，看兩種分析拒絕 H₀ 的比例。</p>
+    <div class="hlm-card" data-card="cluster"></div></section>
+  <section id="ex3"><h2>例三　每一所學校都有自己的迴歸線</h2>
+    <p>依序切換各校 OLS 與四個子模型，160 條線會移到該模型估計的位置。點一條線，看那所學校的學生與 shrinkage。</p>
+    <div class="hlm-card" data-card="hsb"></div></section>
+  <section id="ex4"><h2>例四　題目也是樣本</h2>
+    <p>條件是題目的屬性，每位受試者看全部題目。把題目 SD 往右拉，看 by-subject 分析的 Type I error。</p>
+    <div class="hlm-card" data-card="crossed"></div></section>
+</main>
+<footer class="lab-foot">資料與文獻：Woltman et al. (2012)；Raudenbush &amp; Bryk (2002), Ch. 2；Baayen, Davidson &amp; Bates (2008)。</footer>
+<script src="stats.js"></script>
+<script src="hsb-data.js"></script>
+<script src="builder-models.js"></script>
+<script>
+// ?card=hsb&embed=1 shows a single card without the page chrome (used by the slides);
+// &model=<key> sets the starting model of the HS&B card.
+(function () {
+  var q = new URLSearchParams(location.search), card = q.get('card');
+  if (q.get('embed') === '1') document.documentElement.classList.add('embed');
+  if (card) {
+    document.querySelectorAll('section').forEach(function (s) {
+      var c = s.querySelector('.hlm-card');
+      if (!c || c.getAttribute('data-card') !== card) s.style.display = 'none';
+      else if (q.get('model')) c.setAttribute('data-model', q.get('model'));
+    });
+  }
+})();
+</script>
+<script src="cards-core.js"></script>
+<script src="card-breakfast.js"></script>
+<script src="card-cluster.js"></script>
+<script src="card-hsb.js"></script>
+<script src="card-crossed.js"></script>
+</body>
+</html>

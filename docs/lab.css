@@ -1,0 +1,23 @@
+/* Standalone lab page (Apple-like): translucent sticky navigation, large hero, wide sections. */
+:root { --ink: #1d1d1f; --ink3: #6e6e73; --blue: #0071e3; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f5f7; color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif; font-size: 17px; line-height: 1.6; }
+.lab-nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: .6em 1.4em;
+  background: rgba(251,251,253,.78); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0,0,0,.08); font-size: .85em; }
+.lab-nav a { color: var(--ink); text-decoration: none; }
+.lab-nav a:hover { color: var(--blue); }
+.lab-links { display: flex; flex-wrap: wrap; gap: .4em 1.4em; }
+.lab-brand { font-weight: 600; color: var(--ink); }
+.lab-hero { text-align: center; padding: 3.2em 1.2em 1.4em; }
+.lab-hero h1 { font-size: 3em; font-weight: 700; letter-spacing: -.03em; margin: 0 0 .25em; color: var(--ink); }
+.lab-hero p { max-width: 720px; margin: 0 auto; color: var(--ink3); font-size: 1.1em; }
+main { max-width: 1180px; margin: 0 auto; padding: 0 1.2em 3em; }
+section { padding-top: 2.2em; }
+section h2 { font-size: 1.7em; letter-spacing: -.02em; margin: 0 0 .3em; }
+section > p { color: #424245; max-width: 820px; margin: 0; }
+.lab-foot { text-align: center; color: var(--ink3); font-size: .8em; padding: 2em 1em 3em; }
+html.embed body { background: #fff; }
+html.embed .lab-nav, html.embed .lab-hero, html.embed .lab-foot, html.embed section > h2, html.embed section > p { display: none; }
+html.embed main { padding: 0 .4em; max-width: none; }
+html.embed section { padding-top: 0; }
+html.embed .hc { margin: .3em 0; box-shadow: none; border: 0; padding: .4em .6em; }
